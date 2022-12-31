@@ -26,7 +26,7 @@ set({
 
 $back = Image.new(
   'media/images/Back0 copy.jpg',
-  x: 0, y:1488,
+  x: 0, y:-1488,
   width: 6000, height: 4000
 )
 
@@ -34,19 +34,19 @@ $hero = Sprite.new(
   'media/sprites/hero.png',
   width: 96,
   height: 96,
-  x: 320,
-  y: 1900,
+  x: 10,
+  y: 492,
   clip_width: 160,
   time:50,
   loop: true
 )
 
 $background = [
-  Image.new('media/images/TreeTop.png', x: 0, y: 0,height: 200, width: 200),
-  Image.new('media/images/TreeTop.png', x: 0, y: 180,height: 200, width: 200),
-  Image.new('media/images/TreeTop.png', x: 0, y: 360,height: 200, width: 200),
-  Image.new('media/images/TreeTop.png', x: 0, y: 540,height: 200, width: 200),
-  Image.new('media/images/TreeTop.png', x: 0, y: 720,height: 200, width: 200),
+  Image.new('media/images/TreeTop.png', x: 0, y: -1480,height: 200, width: 200),
+  Image.new('media/images/TreeTop.png', x: 0, y: 180-1480,height: 200, width: 200),
+  Image.new('media/images/TreeTop.png', x: 0, y: 360-1480,height: 200, width: 200),
+  Image.new('media/images/TreeTop.png', x: 0, y: 540-1480,height: 200, width: 200),
+  Image.new('media/images/TreeTop.png', x: 0, y: 720-1480,height: 200, width: 200),
 ]
 
 for obj in $background do
@@ -170,15 +170,12 @@ on :key_held do |event|
   if delta_time_x != 0 && delta_time_y != 0
     if $hero.rotate == 90 || $hero.rotate == -90
       $hero.x += delta_time_x*speed
-      puts $hero.rotate
     else
       $hero.y += delta_time_y*speed
-      puts $hero.rotate
     end
   else
     $hero.x += delta_time_x*speed
     $hero.y += delta_time_y*speed
-    puts $hero.rotate
   end
   for obj in $background do
     obj.x += back_delta_time_x*speed
