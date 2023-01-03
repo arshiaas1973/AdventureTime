@@ -1,12 +1,14 @@
 GEM
   remote: https://rubygems.org/
   specs:
+    json (2.6.3)
     ruby2d (0.11.3)
 
 PLATFORMS
   x86_64-darwin-20
 
 DEPENDENCIES
+  json
   ruby2d
 
 RUBY VERSION
