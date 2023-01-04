@@ -1,9 +1,9 @@
 {
   "steps": [
-    ["message","image","color","text-colors"]
+    ["message","color","text-colors"]
   ],
   "messages": [
-
+    "Hello"
   ],
   "images":[
 
@@ -12,9 +12,9 @@
 
   ],
   "colors": [
-
+    "light.jpg"
   ],
   "text-colors": [
-
+    [0,0,0,1]
   ]
 }

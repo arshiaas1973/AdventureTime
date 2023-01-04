@@ -1,6 +1,6 @@
 require 'ruby2d'
 require 'json'
-require './lib/dialog'
+# require './lib/dialog'
 
 # Variables that are gonna be controled by game settings
 $width = JSON.parse(File.read(__dir__+"/const/settings.json"))["width"]
@@ -146,9 +146,9 @@ end
 
 
 fps = Text.new(
-  'FPS 60',
+  'FPS: 60',
   x: 10, y:10,
-  font: 'media/font/ARCADECLASSIC.TTF',
+  font: 'media/font/joystix monospace.ttf',
   size: 20,
   color: 'white'
 )
@@ -496,7 +496,7 @@ end
 
 update do
   gfps = get :fps
-  fps.text = "FPS "+gfps.round.to_s
+  fps.text = "FPS: "+gfps.round.to_s
 end
 
 show
