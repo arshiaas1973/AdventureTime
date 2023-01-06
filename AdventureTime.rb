@@ -1,6 +1,9 @@
 require 'ruby2d'
 require 'json'
-# require './lib/dialog'
+require 'concurrent'
+require './lib/dialog'
+require './lib/mccontrol'
+
 
 # Variables that are gonna be controled by game settings
 $width = JSON.parse(File.read(__dir__+"/const/settings.json"))["width"]
@@ -12,6 +15,9 @@ $no_down = false
 $no_left = false
 $no_right = false
 
+$hero_x = 10
+$hero_y = 565
+
 delta_time_x = 0
 delta_time_y = 0
 back_delta_time_x = 0
@@ -21,6 +27,7 @@ time = 0
 speed = 3
 moved_x = 0
 moved_y = 1480
+dialog = false
 
 set({
       :title => "Adventure Time!!",
@@ -153,53 +160,77 @@ fps = Text.new(
   color: 'white'
 )
 
+update do
+  gfps = get :fps
+  fps.text = "FPS: "+gfps.round.to_s
+
+end
+
+hero = Hero.new
+hero.async.movement [$hero.x+60, $hero.y]
+
+sleep 1
+
+dialog = true
+$dialog = Dialog.new "opening.json"
 
 
+
+on :mouse_down do |event|
+  case event.button
+  when :left
+    if dialog && $dialog.msgbox.contains?(event.x, event.y)
+      if !$dialog.next_step
+        dialog = false
+      end
+    end
+  end
+end
 
 
 on :key_down do |event|
   case event.key
-    when 'left'
-      $hero.rotate = -90
-      $hero.play flip: :horizontal
-      action = 'left'
-    when 'right'
-      $hero.rotate = 90
-      $hero.play
-      action = 'right'
-    when 'down'
-      $hero.rotate = 0
-      $hero.play flip: :vertical
-      action = 'down'
-    when 'up'
-      $hero.rotate = 0
-      $hero.play
-      action = 'up'
-    when 'a'
-      $hero.rotate = -90
-      $hero.play flip: :horizontal
-      action = 'left'
-    when 'd'
-      $hero.rotate = 90
-      $hero.play
-      action = 'right'
-    when 's'
-      $hero.rotate = 0
-      $hero.play flip: :vertical
-      action = 'down'
-    when 'w'
-      $hero.rotate = 0
-      $hero.play
-      action = 'up'
-    when 'f'
-      if $full
-        $full = false
-      else
-        $full = true
-      end
-      Window.fullscreen $full
-    when 'escape'
-      exit
+  when 'left'
+    $hero.rotate = -90
+    $hero.play flip: :horizontal
+    action = 'left'
+  when 'right'
+    $hero.rotate = 90
+    $hero.play
+    action = 'right'
+  when 'down'
+    $hero.rotate = 0
+    $hero.play flip: :vertical
+    action = 'down'
+  when 'up'
+    $hero.rotate = 0
+    $hero.play
+    action = 'up'
+  when 'a'
+    $hero.rotate = -90
+    $hero.play flip: :horizontal
+    action = 'left'
+  when 'd'
+    $hero.rotate = 90
+    $hero.play
+    action = 'right'
+  when 's'
+    $hero.rotate = 0
+    $hero.play flip: :vertical
+    action = 'down'
+  when 'w'
+    $hero.rotate = 0
+    $hero.play
+    action = 'up'
+  when 'f'
+    if $full
+      $full = false
+    else
+      $full = true
+    end
+    Window.fullscreen $full
+  when 'escape'
+    exit
   end
 end
 on :key_up do |event|
@@ -213,85 +244,85 @@ end
 
 on :key_held do |event|
   case action
-    when 'up'
-      if $hero.y > 0
-        if !$no_up
-          delta_time_y = -1
-          if $no_down
-            $no_down = false
-          end
-        end
-      else
-        delta_time_x = 0
-        if moved_y>0
-          delta_time_y = 0
-          back_delta_time_y = 1
-        else
-          delta_time_y = 0
-          back_delta_time_y = 0
+  when 'up'
+    if $hero.y > 0
+      if !$no_up
+        delta_time_y = -1
+        if $no_down
+          $no_down = false
         end
       end
-    when 'down'
-      if $hero.y < (Window.height-$hero.height)
-        if !$no_down
-          delta_time_y = 1
-          if $no_up
-            $no_up = false
-          end
-        else
-          $hero.stop
+    else
+      delta_time_x = 0
+      if moved_y>0
+        delta_time_y = 0
+        back_delta_time_y = 1
+      else
+        delta_time_y = 0
+        back_delta_time_y = 0
+      end
+    end
+  when 'down'
+    if $hero.y < (Window.height-$hero.height)
+      if !$no_down
+        delta_time_y = 1
+        if $no_up
+          $no_up = false
         end
       else
-        delta_time_x = 0
-        if moved_y < ($back.height-Window.height)
-          delta_time_y = 0
-          back_delta_time_y = -1
-        else
-          delta_time_y = 0
-          back_delta_time_y = 0
-        end
+        $hero.stop
+      end
+    else
+      delta_time_x = 0
+      if moved_y < ($back.height-Window.height)
+        delta_time_y = 0
+        back_delta_time_y = -1
+      else
+        delta_time_y = 0
+        back_delta_time_y = 0
+      end
 
-      end
-    when 'left'
-      if $hero.x > 0
-        if !$no_left
-          delta_time_x = -1
-          if $no_right
-            $no_right = false
-          end
-        else
-          $hero.stop
+    end
+  when 'left'
+    if $hero.x > 0
+      if !$no_left
+        delta_time_x = -1
+        if $no_right
+          $no_right = false
         end
       else
-        delta_time_y = 0
-        if moved_x > 0
-          delta_time_x = 0
-          back_delta_time_x = 1
-        else
-          delta_time_x = 0
-          back_delta_time_x = 0
-        end
+        $hero.stop
       end
-    when 'right'
-      if $hero.x < (Window.width-$hero.width)
-        if !$no_right
-          delta_time_x = 1
-          if $no_left
-            $no_left = false
-          end
-        else
-          $hero.stop
+    else
+      delta_time_y = 0
+      if moved_x > 0
+        delta_time_x = 0
+        back_delta_time_x = 1
+      else
+        delta_time_x = 0
+        back_delta_time_x = 0
+      end
+    end
+  when 'right'
+    if $hero.x < (Window.width-$hero.width)
+      if !$no_right
+        delta_time_x = 1
+        if $no_left
+          $no_left = false
         end
       else
-        delta_time_y = 0
-        if moved_x < ($back.width-Window.width)
-          delta_time_x = 0
-          back_delta_time_x = -1
-        else
-          delta_time_x = 0
-          back_delta_time_x = 0
-        end
+        $hero.stop
       end
+    else
+      delta_time_y = 0
+      if moved_x < ($back.width-Window.width)
+        delta_time_x = 0
+        back_delta_time_x = -1
+      else
+        delta_time_x = 0
+        back_delta_time_x = 0
+      end
+    end
   end
   collid = false
   hitbox_x = [3,(3+32*0.6),(3+32*1.2),(3+32*1.8),(3+32*1.8+3),(3+32*1.2-20),(3+32*1.2),(3+32*1.2-16),(3+32*1.2-3)]
@@ -492,11 +523,6 @@ on :key_held do |event|
     $back.y += back_delta_time_y*speed
   end
 
-end
-
-update do
-  gfps = get :fps
-  fps.text = "FPS: "+gfps.round.to_s
 end
 
 show

@@ -1,20 +1,29 @@
 {
   "steps": [
-    ["message","color","text-colors"]
+    ["message","color","text-colors","image"],
+    ["message","color","text-colors","image"],
+    ["message","color","text-colors","image"]
   ],
   "messages": [
-    "Hello"
+    "Hello, Welcome to my new game!!!",
+    "We goo dark !!!",
+    "So, far everything work. Ok, See you in the game..."
   ],
-  "images":[
-
+  "images": [
+    ["anime.png", 190,266,200],
+    ["anime.png", 190,266,200],
+    ["anime.png", 190,266,200]
   ],
   "movements": [
-
   ],
   "colors": [
+    "light.jpg",
+    "dark.jpg",
     "light.jpg"
   ],
   "text-colors": [
+    [0,0,0,1],
+    [255,255,255,1],
     [0,0,0,1]
   ]
 }
