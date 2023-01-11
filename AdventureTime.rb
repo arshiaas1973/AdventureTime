@@ -48,7 +48,7 @@ $hero = Sprite.new(
   width: 96,
   height: 96,
   x: 10,
-  y: 565,
+  y: 515,
   clip_width: 160,
   time:50,
   rotate:90,
@@ -228,7 +228,7 @@ on :key_down do |event|
     else
       $full = true
     end
-    Window.fullscreen $full
+    set :fullscreen => $full
   when 'escape'
     exit
   end

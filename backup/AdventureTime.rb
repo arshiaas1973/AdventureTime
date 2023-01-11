@@ -189,7 +189,8 @@ end
 
 
 on :key_down do |event|
-  case event.key
+  if !dialog
+    case event.key
     when 'left'
       $hero.rotate = -90
       $hero.play flip: :horizontal
@@ -231,6 +232,7 @@ on :key_down do |event|
       Window.fullscreen $full
     when 'escape'
       exit
+    end
   end
 end
 on :key_up do |event|

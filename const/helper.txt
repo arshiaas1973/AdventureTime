@@ -1,0 +1,23 @@
+{
+  "steps": [
+    [args_used_in_messages_for_this_step]
+  ],
+
+  --> BEGINNING OF: args_used_in_steps
+  "messages": [
+    message_of_every_step_s_dialog
+  ],
+  "images": [                                                                                                                                                 reletive to
+    [character_image_showed_in_every_dialog , width_of_image , height_of_image , (arg[5]-this_arg = character_s_x) , (arg[5]-this_arg = character_s_y),  ("window" or "dialog")]
+  ],
+  "movements": [
+     [destination_x, destination_y]
+  ],
+  "colors": [
+    dialog_colors
+  ],
+  "text-colors": [
+    text_colors
+  ]
+  --> END OF: args_used_in_steps
+}

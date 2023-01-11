@@ -1,6 +1,6 @@
 {
   "steps": [
-    ["message","color","text-colors","image"],
+    ["message","color","text-colors","image","movement"],
     ["message","color","text-colors","image"],
     ["message","color","text-colors","image"]
   ],
@@ -10,16 +10,17 @@
     "So, far everything work. Ok, See you in the game..."
   ],
   "images": [
-    ["anime.png", 190,266,200],
-    ["anime.png", 190,266,200],
-    ["anime.png", 190,266,200]
+    ["anime01.png", 300,393,310,483,"window"],
+    ["anime01.png", 300,393,310,483,"window"],
+    ["anime01.png", 300,393,310,483,"window"]
   ],
   "movements": [
+     [310,515]
   ],
   "colors": [
-    "light.jpg",
-    "dark.jpg",
-    "light.jpg"
+    "light",
+    "dark",
+    "light"
   ],
   "text-colors": [
     [0,0,0,1],
